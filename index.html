@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharanya's Kitchen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --border: #e5e5e5;
+            --text: #171717;
+            --text-muted: #737373;
+            --text-light: #a3a3a3;
+            --accent: #171717;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            padding: 4rem 0 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            font-size: 2.5rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.0625rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 540px;
+        }
+
+        .about-section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .about-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .feed {
+            padding: 3rem 0;
+        }
+
+        .post {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .post:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .post-image-wrapper {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--border);
+            margin-bottom: 1.25rem;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .post:hover .post-image {
+            transform: scale(1.02);
+        }
+
+        .post-header {
+            margin-bottom: 0.75rem;
+        }
+
+        .post-title {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .post-date {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .post-comment {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .post-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--accent);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            transition: opacity 0.2s ease;
+            border-bottom: 1px solid var(--text);
+            padding-bottom: 1px;
+        }
+
+        .post-link:hover {
+            opacity: 0.6;
+        }
+
+        .post-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        footer {
+            padding: 3rem 0 4rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            header {
+                padding: 3rem 0 2rem;
+            }
+
+            .about-section {
+                padding: 2rem 0;
+            }
+
+            .feed {
+                padding: 2rem 0;
+            }
+
+            .post {
+                margin-bottom: 2.5rem;
+                padding-bottom: 2.5rem;
+            }
+
+            .post-image-wrapper {
+                height: 280px;
+            }
+
+            .post-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .post-image-wrapper {
+                height: 240px;
+            }
+        }
+
+        /* Placeholder for empty images */
+        .post-image-wrapper:empty::after {
+            content: 'Add image';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sharanya's Kitchen</h1>
+            <p class="subtitle">My ongoing experiment with cooking, documenting what works and what spectacularly doesn't.</p>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <div class="about-content">
+            <div class="about-label">About</div>
+            <p class="about-text">Hi, I'm Sharanya. I'm 21 and learning to cook, which is equal parts rewarding and humbling. This is my visual diary of recipes I've tried—some successful, some less so, all honest.</p>
+            <p class="about-text">No pretense here. Just good food, casual notes, and the occasional disaster. Each dish links to the video I followed, because we all need a little guidance.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="feed">
+            <!-- Post 1 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Creamy Garlic Pasta" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Creamy Garlic Pasta</h2>
+                    <time class="post-date">January 2025</time>
+                </div>
+                <p class="post-comment">Took three attempts, but I finally cracked it. The secret is more garlic than you think is reasonable, and finishing with pasta water. Restaurant-quality carbonara at home feels like a personal victory.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Quinoa Salad" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">The Quinoa Incident</h2>
+                    <time class="post-date">January 2025</time>
+                </div>
+                <p class="post-comment">Learning moment: quinoa is pronounced "keen-wah," not "quin-oh-ah." Made this in front of friends. They will never let me forget. The salad itself was excellent though—roasted vegetables, lemon dressing, the works.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Avocado Toast" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Actually Good Avocado Toast</h2>
+                    <time class="post-date">December 2024</time>
+                </div>
+                <p class="post-comment">Finally justified spending seven dollars on a single avocado at Whole Foods. Sourdough, perfectly ripe avocado, flaky salt, chili flakes, a squeeze of lemon. Simple things done right.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Pizza Dough" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Homemade Pizza Dough</h2>
+                    <time class="post-date">December 2024</time>
+                </div>
+                <p class="post-comment">Kneading dough for twenty minutes is surprisingly therapeutic. Who knew? Made this on a stressful Tuesday and felt genuinely calm by the end. The pizza was pretty good too.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 5 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Smoothie Bowl" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Instagram-Worthy Smoothie Bowl</h2>
+                    <time class="post-date">November 2024</time>
+                </div>
+                <p class="post-comment">Spent fifteen minutes arranging fruit in concentric circles. Took twelve photos. Posted one. Ate it immediately. Worth it? Debatable. Delicious? Absolutely.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 6 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Tomato Basil Soup" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Tomato Basil Soup</h2>
+                    <time class="post-date">November 2024</time>
+                </div>
+                <p class="post-comment">The day I learned immersion blenders are life-changing. No more transferring hot soup to a regular blender in batches. Just blend it right in the pot. Revolutionary.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 7 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Fluffy Pancakes" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Fluffy Pancakes (Take Two)</h2>
+                    <time class="post-date">October 2024</time>
+                </div>
+                <p class="post-comment">The first batch was flat, dense, and honestly inedible. The second batch? Perfect. Turns out you're not supposed to overmix the batter. Live and learn.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 8 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Vegetable Stir Fry" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">High-Heat Stir Fry</h2>
+                    <time class="post-date">October 2024</time>
+                </div>
+                <p class="post-comment">High heat is terrifying but apparently necessary for proper stir fry. Learned this the hard way after making soggy vegetables twice. Third time's the charm—crispy, flavorful, exactly right.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+
+            <!-- Post 9 -->
+            <article class="post">
+                <div class="post-image-wrapper">
+                    <img src="" alt="Brown Butter Cookies" class="post-image">
+                </div>
+                <div class="post-header">
+                    <h2 class="post-title">Brown Butter Chocolate Chip Cookies</h2>
+                    <time class="post-date">September 2024</time>
+                </div>
+                <p class="post-comment">Ate half the dough before it even made it to the oven. No regrets. The cookies that did make it were exceptional—nutty, chewy, with crispy edges. Brown butter changes everything.</p>
+                <a href="https://youtube.com" class="post-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Watch the video
+                </a>
+            </article>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            Still learning, still cooking, still documenting.
+        </div>
+    </footer>
+</body>
+</html>
